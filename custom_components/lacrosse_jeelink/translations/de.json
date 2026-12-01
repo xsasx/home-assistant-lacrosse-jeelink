@@ -106,7 +106,9 @@
         "data": {
           "multi_channel": "Zweikanal-Temperatursensor (TX25TP-IT)",
           "has_humidity": "Luftfeuchtigkeit unterstützt",
-          "expire_after": "Nicht verfügbar nach"
+          "expire_after": "Nicht verfügbar nach",
+          "temperature_offset": "Temperaturkorrektur (°C)",
+          "external_temperature_offset": "Externe Temperaturkorrektur (°C)"
         },
         "data_description": {
           "multi_channel": "Aktivieren für Sensoren mit getrenntem internem und externem Temperaturfühler, beispielsweise den Technoline TX25TP-IT. Dadurch wird die externe Temperaturentität aktiviert und die Luftfeuchtigkeit deaktiviert.",
