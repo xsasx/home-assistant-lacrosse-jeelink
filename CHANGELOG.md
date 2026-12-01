@@ -1,5 +1,7 @@
 ## v0.4.0 (unreleased)
 
+- Added independent per-sensor and per-channel temperature calibration (#16), defaulting to zero; runtime validation pending.
+
 - Added configurable serial recovery policy with automatic reconnect and initial/maximum retry delays (#15); runtime validation pending.
 
 - Added eight receiver diagnostic entities to the JeeLink gateway (#14).
