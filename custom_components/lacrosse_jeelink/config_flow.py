@@ -785,7 +785,8 @@ class LaCrosseJeelinkOptionsFlow(OptionsFlowWithReload):
             updated[CONF_HUMIDITY_MODE] = HUMIDITY_MODE_MANUAL
             updated[CONF_EXPIRE_AFTER] = int(user_input[CONF_EXPIRE_AFTER])
             updated[CONF_TEMPERATURE_OFFSET] = float(user_input[CONF_TEMPERATURE_OFFSET])
-            updated[CONF_EXTERNAL_TEMPERATURE_OFFSET] = float(user_input[CONF_EXTERNAL_TEMPERATURE_OFFSET])
+            if CONF_EXTERNAL_TEMPERATURE_OFFSET in user_input:
+                updated[CONF_EXTERNAL_TEMPERATURE_OFFSET] = float(user_input[CONF_EXTERNAL_TEMPERATURE_OFFSET])
             sensors[sensor_key] = updated
 
             return self.async_create_entry(
@@ -811,6 +812,7 @@ class LaCrosseJeelinkOptionsFlow(OptionsFlowWithReload):
                         min=-10, max=10, step=0.1, mode=NumberSelectorMode.BOX,
                         unit_of_measurement="°C",
                     )),
+                    **({
                     vol.Required(
                         CONF_EXTERNAL_TEMPERATURE_OFFSET,
                         default=float(sensor.get(CONF_EXTERNAL_TEMPERATURE_OFFSET, 0.0)),
@@ -818,6 +820,7 @@ class LaCrosseJeelinkOptionsFlow(OptionsFlowWithReload):
                         min=-10, max=10, step=0.1, mode=NumberSelectorMode.BOX,
                         unit_of_measurement="°C",
                     )),
+                    } if sensor.get(CONF_MULTI_CHANNEL, False) else {}),
                     vol.Required(
                         CONF_EXPIRE_AFTER,
                         default=int(
