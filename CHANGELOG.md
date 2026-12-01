@@ -1,3 +1,9 @@
+## v0.4.0 (unreleased)
+
+- Added eight receiver diagnostic entities to the JeeLink gateway (#14).
+- Added English and German diagnostic names, status translations and icons while preserving unique IDs.
+- Initial diagnostic entities verified on a live Home Assistant installation; localization and physical USB reconnect testing remain pending.
+
 # Changelog
 
 All notable changes to LaCrosse Jeelink are documented in this file.
