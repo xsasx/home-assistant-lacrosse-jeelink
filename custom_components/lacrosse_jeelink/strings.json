@@ -40,7 +40,8 @@
           "remove_sensor": "Remove sensor",
           "raw_telegram_diagnostics": "Raw telegram diagnostics",
           "ignore_sensor": "Ignore discovered sensor",
-          "restore_ignored_sensor": "Restore ignored sensor"
+          "restore_ignored_sensor": "Restore ignored sensor",
+          "recovery_settings": "Recovery settings"
         }
       },
       "raw_telegram_diagnostics": {
@@ -153,6 +154,15 @@
         "data": {
           "ignored_sensor": "Radio ID to restore"
         }
+      },
+      "recovery_settings": {
+        "title": "Recovery settings",
+        "description": "Automatic reconnection after serial failures. Radio silence alone does not trigger reconnection.",
+        "data": {
+          "auto_reconnect": "Automatic reconnect",
+          "retry_initial": "Initial retry delay (seconds)",
+          "retry_max": "Maximum retry delay (seconds)"
+        }
       }
     },
     "error": {
@@ -163,7 +173,8 @@
       "multiple_radio_ids": "Multiple possible radio IDs were detected. The sensor cannot be assigned automatically.",
       "sensor_not_found": "The selected sensor no longer exists.",
       "radio_id_changed": "The sensor configuration has changed. Restart the reassignment.",
-      "ignored_radio_id_detected": "A newly detected radio ID is on your ignored list. To assign it to this sensor, first restore the radio ID using 'Restore ignored sensor', then restart battery replacement and confirm the correct physical sensor."
+      "ignored_radio_id_detected": "A newly detected radio ID is on your ignored list. To assign it to this sensor, first restore the radio ID using 'Restore ignored sensor', then restart battery replacement and confirm the correct physical sensor.",
+      "retry_max_too_small": "Maximum delay must be at least the initial delay."
     },
     "abort": {
       "no_sensors": "No LaCrosse sensors are configured.",
