@@ -1,5 +1,8 @@
 ## v0.4.0 (unreleased)
 
+- Remove legacy PyLaCrosse receiver modules and dependency; run parser CI against pinned PyLaCrosse NG without the legacy package.
+- Existing gateway associations and single-channel offset dialog verified on live HA; hardware reconnect and external channel remain pending.
+
 - Remote validation on Home Assistant (2026-12-01): receiver startup, German diagnostic names, recovery settings validation and reload, and primary temperature offset (+2 °C) verified. External channel and physical USB reconnect remain pending. External offset is shown for configured dual-channel sensors; enabling dual-channel mode may require reopening the settings. Modern gateway device links use the registry ID with a legacy fallback; runtime validation of this change is pending.
 
 - Added independent per-sensor and per-channel temperature calibration (#16), defaulting to zero; runtime validation pending.
