@@ -2,6 +2,7 @@
 {
   "domain": "lacrosse_jeelink",
   "name": "LaCrosse Jeelink",
+  "after_dependencies": ["usb"],
   "codeowners": ["@xsasx"],
   "config_flow": true,
   "documentation": "https://github.com/xsasx/home-assistant-lacrosse-jeelink",
