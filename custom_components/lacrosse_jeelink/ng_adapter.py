@@ -1,6 +1,6 @@
-"""Experimental pylacrosse-ng adapter for the Home Assistant beta branch.
+"""PyLaCrosse NG adapter for Home Assistant.
 
-This adapter is not wired into the production config entry yet. It keeps
+This adapter is used by the config entry. It keeps
 the callback surface used by the current HA integration while delegating
 serial I/O, parsing and reconnection to pylacrosse-ng.
 
