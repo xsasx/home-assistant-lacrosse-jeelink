@@ -40,7 +40,8 @@
           "remove_sensor": "Sensor entfernen",
           "raw_telegram_diagnostics": "Rohtelegramm-Diagnose",
           "ignore_sensor": "Gefundenen Sensor ignorieren",
-          "restore_ignored_sensor": "Ignorierten Sensor wiederherstellen"
+          "restore_ignored_sensor": "Ignorierten Sensor wiederherstellen",
+          "recovery_settings": "Wiederverbindungseinstellungen"
         }
       },
       "raw_telegram_diagnostics": {
@@ -153,6 +154,15 @@
         "data": {
           "ignored_sensor": "Wieder freizugebende Funk-ID"
         }
+      },
+      "recovery_settings": {
+        "title": "Wiederverbindungseinstellungen",
+        "description": "Automatische Wiederverbindung nach seriellen Fehlern. Funkstille allein löst keine Wiederverbindung aus.",
+        "data": {
+          "auto_reconnect": "Automatische Wiederverbindung",
+          "retry_initial": "Initiale Wartezeit (Sekunden)",
+          "retry_max": "Maximale Wartezeit (Sekunden)"
+        }
       }
     },
     "error": {
@@ -163,7 +173,8 @@
       "multiple_radio_ids": "Es wurden mehrere mögliche Funk-IDs erkannt. Eine automatische Zuordnung ist nicht möglich.",
       "sensor_not_found": "Der ausgewählte Sensor existiert nicht mehr.",
       "radio_id_changed": "Die Sensorkonfiguration wurde zwischenzeitlich geändert. Starte die Zuordnung erneut.",
-      "ignored_radio_id_detected": "Eine neu erkannte Funk-ID steht auf deiner Ignorierliste. Um sie diesem Sensor zuzuordnen, gib die Funk-ID zuerst über „Ignorierten Sensor wiederherstellen“ frei. Starte danach den Batteriewechsel-Assistenten erneut und vergewissere dich, dass es der richtige physische Sensor ist."
+      "ignored_radio_id_detected": "Eine neu erkannte Funk-ID steht auf deiner Ignorierliste. Um sie diesem Sensor zuzuordnen, gib die Funk-ID zuerst über „Ignorierten Sensor wiederherstellen“ frei. Starte danach den Batteriewechsel-Assistenten erneut und vergewissere dich, dass es der richtige physische Sensor ist.",
+      "retry_max_too_small": "Die maximale Wartezeit muss mindestens der initialen Wartezeit entsprechen."
     },
     "abort": {
       "no_sensors": "Es sind keine LaCrosse-Sensoren konfiguriert.",
