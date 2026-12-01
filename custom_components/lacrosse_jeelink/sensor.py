@@ -15,6 +15,8 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from . import LaCrosseConfigEntry
 from .const import (
+    CONF_TEMPERATURE_OFFSET,
+    CONF_EXTERNAL_TEMPERATURE_OFFSET,
     DOMAIN,
     CONF_EXPIRE_AFTER,
     CONF_HAS_HUMIDITY,
@@ -79,6 +81,7 @@ async def async_setup_entry(
                 entry.entry_id,
                 sensor_key,
                 name,
+                offset=float(sensor_config.get(CONF_TEMPERATURE_OFFSET, 0.0)),
             )
         )
 
@@ -89,6 +92,7 @@ async def async_setup_entry(
                     entry.entry_id,
                     sensor_key,
                     name,
+                    offset=float(sensor_config.get(CONF_EXTERNAL_TEMPERATURE_OFFSET, 0.0)),
                 )
             )
 
@@ -149,7 +153,9 @@ class LaCrosseTemperature(LaCrosseEntity, SensorEntity):
         entry_id: str,
         sensor_key: str,
         device_name: str,
+        offset: float = 0.0,
     ) -> None:
+        self._offset = offset
         super().__init__(
             data,
             entry_id,
@@ -161,7 +167,8 @@ class LaCrosseTemperature(LaCrosseEntity, SensorEntity):
     @property
     def native_value(self) -> float | None:
         """Return primary temperature."""
-        return self.data.temperature
+        value = self.data.temperature
+        return round(value + self._offset, 2) if value is not None else None
 
 
 class LaCrosseExternalTemperature(LaCrosseEntity, SensorEntity):
@@ -178,7 +185,9 @@ class LaCrosseExternalTemperature(LaCrosseEntity, SensorEntity):
         entry_id: str,
         sensor_key: str,
         device_name: str,
+        offset: float = 0.0,
     ) -> None:
+        self._offset = offset
         super().__init__(
             data,
             entry_id,
@@ -195,7 +204,8 @@ class LaCrosseExternalTemperature(LaCrosseEntity, SensorEntity):
     @property
     def native_value(self) -> float | None:
         """Return external temperature."""
-        return self.data.temperature_external
+        value = self.data.temperature_external
+        return round(value + self._offset, 2) if value is not None else None
 
 
 class LaCrosseHumidity(LaCrosseEntity, SensorEntity):
