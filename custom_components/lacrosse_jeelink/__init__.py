@@ -14,6 +14,12 @@ from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import device_registry as dr
 
 from .const import (
+    CONF_AUTO_RECONNECT,
+    CONF_RETRY_INITIAL,
+    CONF_RETRY_MAX,
+    DEFAULT_AUTO_RECONNECT,
+    DEFAULT_RETRY_INITIAL,
+    DEFAULT_RETRY_MAX,
     CONF_BAUD,
     CONF_HAS_HUMIDITY,
     CONF_RADIO_ID,
@@ -73,6 +79,9 @@ async def async_setup_entry(
         device,
         baud,
         raw_diagnostics=raw_diagnostics_enabled,
+        auto_reconnect=entry.options.get(CONF_AUTO_RECONNECT, DEFAULT_AUTO_RECONNECT),
+        retry_initial=entry.options.get(CONF_RETRY_INITIAL, DEFAULT_RETRY_INITIAL),
+        retry_max=entry.options.get(CONF_RETRY_MAX, DEFAULT_RETRY_MAX),
     )
 
     if raw_diagnostics_enabled:
