@@ -334,3 +334,7 @@ https://github.com/xsasx/home-assistant-lacrosse-jeelink/issues
 The integration code is licensed under the Apache License 2.0.
 
 `pylacrosse` is a separate runtime dependency and is distributed under its own license (LGPL-2.1-or-later). It is not bundled in this repository.
+
+## Temperature calibration (v0.4.0 development)
+
+Configure → Edit sensor allows independent primary and external temperature offsets from −10 to +10 °C, in 0.1 °C steps. Defaults are zero. The external offset applies only to dual-channel sensors. Offsets affect reported temperature, not raw telegrams or discovery. Existing entity IDs remain unchanged. Runtime validation pending.
