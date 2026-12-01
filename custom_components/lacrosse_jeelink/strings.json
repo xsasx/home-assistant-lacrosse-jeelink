@@ -106,7 +106,9 @@
         "data": {
           "multi_channel": "Dual-temperature sensor (TX25TP-IT)",
           "has_humidity": "Humidity supported",
-          "expire_after": "Unavailable after"
+          "expire_after": "Unavailable after",
+          "temperature_offset": "Temperature offset (°C)",
+          "external_temperature_offset": "External temperature offset (°C)"
         },
         "data_description": {
           "multi_channel": "Enable for sensors with separate internal and external temperature probes, such as the Technoline TX25TP-IT. This enables the external temperature entity and disables humidity.",
