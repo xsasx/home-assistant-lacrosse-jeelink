@@ -2,6 +2,17 @@
 
 All notable changes to LaCrosse Jeelink are documented in this file.
 
+## v0.3.1-beta.2
+
+### Fixed
+
+- Declare USB as an after-dependency so Home Assistant Connectivity can attribute the configured serial port to LaCrosse Jeelink (#20).
+
+### Testing
+
+- Parser and validation workflows passed for the fix.
+- USB attribution and continued sensor operation verified on the v0.4.0-beta.1 development installation with the same manifest change. Community testing on v0.3.x and older supported Home Assistant versions is requested.
+
 ## v0.2.0
 
 ### Added
