@@ -338,3 +338,8 @@ The integration code is licensed under the Apache License 2.0.
 ## Temperature calibration (v0.4.0 development)
 
 Configure → Edit sensor allows independent primary and external temperature offsets from −10 to +10 °C, in 0.1 °C steps. Defaults are zero. The external offset applies only to dual-channel sensors. Offsets affect reported temperature, not raw telegrams or discovery. Existing entity IDs remain unchanged. Runtime validation pending.
+
+
+### v0.4.0 validation status
+
+Remote validation on Home Assistant (2026-12-01): receiver startup, German diagnostic names, recovery settings validation and reload, and primary temperature offset (+2 °C) verified. External channel and physical USB reconnect remain pending. External offset is shown for configured dual-channel sensors; enabling dual-channel mode may require reopening the settings. Modern gateway device links use the registry ID with a legacy fallback; runtime validation of this change is pending.
