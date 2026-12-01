@@ -92,7 +92,7 @@ If you successfully test another model, please let me know through GitHub Issues
 
 - Home Assistant 2026.4 or newer
 - JeeLink-compatible USB receiver
-- `pylacrosse>=0.4` (installed automatically by Home Assistant)
+- `pylacrosse-ng==0.1.0b1` (installed automatically by Home Assistant)
 - The JeeLink serial device must be accessible to Home Assistant
 
 ## Installation with HACS
@@ -243,8 +243,7 @@ The receiver uses two diagnostic prefixes:
 
 | Log prefix | Meaning |
 |---|---|
-| `JeeLink raw telegram` | Telegram matches the format recognized by pylacrosse |
-| `JeeLink unrecognized telegram` | Non-empty telegram does not match the expected format |
+| `JeeLink raw telegram` | Telegram decoded by PyLaCrosse NG |
 
 Empty serial reads and whitespace-only lines are not logged.
 
@@ -289,7 +288,7 @@ data:
   custom_components.lacrosse_jeelink.diagnostic_receiver: warning
 ```
 
-Disabling the diagnostic option restores the normal `pylacrosse` receiver.
+Disabling the diagnostic option turns off raw telegram logging; the PyLaCrosse NG receiver remains active.
 
 ## Troubleshooting
 
@@ -299,7 +298,7 @@ For general integration troubleshooting, you can enable DEBUG logging in `config
 logger:
   logs:
     custom_components.lacrosse_jeelink: debug
-    pylacrosse: debug
+    pylacrosse_ng: debug
 ```
 
 Restart Home Assistant after modifying this configuration.
@@ -333,7 +332,7 @@ https://github.com/xsasx/home-assistant-lacrosse-jeelink/issues
 
 The integration code is licensed under the Apache License 2.0.
 
-`pylacrosse` is a separate runtime dependency and is distributed under its own license (LGPL-2.1-or-later). It is not bundled in this repository.
+[PyLaCrosse NG](https://github.com/xsasx/pylacrosse-ng) is the sole receiver library dependency in v0.4.0.
 
 ## Temperature calibration (v0.4.0 development)
 
