@@ -20,6 +20,8 @@ from homeassistant.helpers.selector import (
 from homeassistant.util import slugify
 
 from .const import (
+    CONF_TEMPERATURE_OFFSET,
+    CONF_EXTERNAL_TEMPERATURE_OFFSET,
     CONF_AUTO_RECONNECT,
     CONF_RETRY_INITIAL,
     CONF_RETRY_MAX,
@@ -782,6 +784,8 @@ class LaCrosseJeelinkOptionsFlow(OptionsFlowWithReload):
             updated[CONF_HAS_HUMIDITY] = has_humidity
             updated[CONF_HUMIDITY_MODE] = HUMIDITY_MODE_MANUAL
             updated[CONF_EXPIRE_AFTER] = int(user_input[CONF_EXPIRE_AFTER])
+            updated[CONF_TEMPERATURE_OFFSET] = float(user_input[CONF_TEMPERATURE_OFFSET])
+            updated[CONF_EXTERNAL_TEMPERATURE_OFFSET] = float(user_input[CONF_EXTERNAL_TEMPERATURE_OFFSET])
             sensors[sensor_key] = updated
 
             return self.async_create_entry(
@@ -800,6 +804,20 @@ class LaCrosseJeelinkOptionsFlow(OptionsFlowWithReload):
                         CONF_HAS_HUMIDITY,
                         default=sensor.get(CONF_HAS_HUMIDITY, True) is True,
                     ): bool,
+                    vol.Required(
+                        CONF_TEMPERATURE_OFFSET,
+                        default=float(sensor.get(CONF_TEMPERATURE_OFFSET, 0.0)),
+                    ): NumberSelector(NumberSelectorConfig(
+                        min=-10, max=10, step=0.1, mode=NumberSelectorMode.BOX,
+                        unit_of_measurement="°C",
+                    )),
+                    vol.Required(
+                        CONF_EXTERNAL_TEMPERATURE_OFFSET,
+                        default=float(sensor.get(CONF_EXTERNAL_TEMPERATURE_OFFSET, 0.0)),
+                    ): NumberSelector(NumberSelectorConfig(
+                        min=-10, max=10, step=0.1, mode=NumberSelectorMode.BOX,
+                        unit_of_measurement="°C",
+                    )),
                     vol.Required(
                         CONF_EXPIRE_AFTER,
                         default=int(
