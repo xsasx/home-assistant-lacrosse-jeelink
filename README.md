@@ -7,7 +7,7 @@ The project is intended as a UI-configurable replacement for the legacy YAML-onl
 
 Each physical radio sensor is represented as one Home Assistant device with its related entities grouped underneath it.
 
-> **Release channels:** The v0.3.x release line includes the USB Connectivity fix in [v0.3.1-beta.2](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases/tag/v0.3.1-beta.2). **v0.4.0-beta.1 is under development** on the [`feature/pylacrosse-ng`](https://github.com/xsasx/home-assistant-lacrosse-jeelink/tree/feature/pylacrosse-ng) branch and is not the recommended stable release.
+> **Release channels:** The v0.3.x release line includes the USB Connectivity fix in [v0.3.1-beta.2](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases/tag/v0.3.1-beta.2). **v0.4.0-beta.2 is a testing prerelease** on the [`feature/pylacrosse-ng`](https://github.com/xsasx/home-assistant-lacrosse-jeelink/tree/feature/pylacrosse-ng) branch and is not the recommended stable release.
 >
 > Install a published version from [GitHub Releases](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases). Development branch features require separate validation.
 
@@ -22,13 +22,13 @@ The experimental `feature/pylacrosse-ng` branch adds eight diagnostic sensor ent
 - Last serial connection error
 - Valid and invalid telegram counts
 
-The diagnostics use the existing PyLaCrosse NG receiver; they do not open a second serial connection. Statistics reset when the receiver is restarted. The initial eight diagnostic entities were verified on a live Home Assistant installation: the receiver connected successfully and valid telegram counts increased. English and German entity names and translated enum states have since been added; these localization changes still require runtime validation.
+The diagnostics use the existing PyLaCrosse NG receiver; they do not open a second serial connection. Statistics reset when the receiver is restarted. The initial eight diagnostic entities were verified on a live Home Assistant installation: the receiver connected successfully and valid telegram counts increased. English and German entity names and translated enum states have since been added; German localization has been verified on live Home Assistant.
 
 The same library implements serial reconnect with retry backoff. USB unplug/replug behavior on physical hardware is **not yet confirmed** for these changes. Do not treat the experimental branch as a production release.
 
 ## Serial recovery settings (v0.4.0 development branch)
 
-Open **Configure → Recovery settings** to configure automatic serial reconnection and retry delays. Defaults are enabled, 1 second initial delay and 60 seconds maximum delay. PyLaCrosse NG doubles the delay after failed retries up to the configured maximum. The initial delay must not exceed the maximum. Disabling automatic reconnect stops the receiver after a serial failure; reload the integration to restart it. Initial setup failures still use Home Assistant's setup retry mechanism. Saving settings reloads the integration. Runtime validation is pending.
+Open **Configure → Recovery settings** to configure automatic serial reconnection and retry delays. Defaults are enabled, 1 second initial delay and 60 seconds maximum delay. PyLaCrosse NG doubles the delay after failed retries up to the configured maximum. The initial delay must not exceed the maximum. Disabling automatic reconnect stops the receiver after a serial failure; reload the integration to restart it. Initial setup failures still use Home Assistant's setup retry mechanism. Saving settings reloads the integration. Settings validation and reload have been verified on live Home Assistant; physical USB reconnect remains pending.
 
 ## 🗺️ Development roadmap
 
@@ -200,7 +200,7 @@ Normal users do not need to enable this feature.
 5. Enable the diagnostic checkbox.
 6. Confirm with **Submit / OK**.
 
-The integration reloads using the diagnostic receiver.
+The integration reloads with raw diagnostics enabled on the NG adapter.
 
 ### Step 2 – Enable DEBUG logging
 
@@ -211,7 +211,7 @@ Select **YAML mode** and execute:
 ```yaml
 action: logger.set_level
 data:
-  custom_components.lacrosse_jeelink.diagnostic_receiver: debug
+  custom_components.lacrosse_jeelink.ng_adapter: debug
 ```
 
 This enables DEBUG logging for the diagnostic receiver.
@@ -239,7 +239,7 @@ JeeLink raw telegram: 'OK 9 60 1 4 202 55'
 
 These examples are illustrative and do not represent guaranteed sensor values.
 
-The receiver uses two diagnostic prefixes:
+The NG adapter logs decoded raw telegrams:
 
 | Log prefix | Meaning |
 |---|---|
@@ -249,7 +249,7 @@ Empty serial reads and whitespace-only lines are not logged.
 
 **Important:** A telegram matching the expected format is not automatically proof that the radio transmission is genuine or error-free.
 
-The diagnostic receiver preserves the normal sensor parsing and callback behavior.
+The NG adapter preserves the normal sensor parsing and callback behavior.
 
 ### Step 4 – Report unexpected radio IDs
 
@@ -285,7 +285,7 @@ Then restore the normal log level through **Developer tools → Actions**:
 ```yaml
 action: logger.set_level
 data:
-  custom_components.lacrosse_jeelink.diagnostic_receiver: warning
+  custom_components.lacrosse_jeelink.ng_adapter: warning
 ```
 
 Disabling the diagnostic option turns off raw telegram logging; the PyLaCrosse NG receiver remains active.
@@ -316,7 +316,7 @@ For raw serial telegram analysis, use the optional diagnostic feature described 
 
 ## Development status
 
-The **v0.3.x** line is maintained separately from the experimental **v0.4.0 / PyLaCrosse NG** work. [v0.3.1-beta.2](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases/tag/v0.3.1-beta.2) contains the USB Connectivity attribution fix (#20). The v0.4.0 development branch adds receiver-health diagnostics and uses PyLaCrosse NG; full HA and USB hardware validation remains outstanding.
+The **v0.3.x** line is maintained separately from the experimental **v0.4.0 / PyLaCrosse NG** work. [v0.3.1-beta.2](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases/tag/v0.3.1-beta.2) contains the USB Connectivity attribution fix (#20). The v0.4.0 development branch adds receiver-health diagnostics and uses PyLaCrosse NG; clean component replacement and live startup have passed; physical USB reconnect and external channel testing remain outstanding.
 
 Keep a recent Home Assistant backup before updating, especially when sensors are used for important monitoring or automations.
 
@@ -341,4 +341,4 @@ Configure → Edit sensor allows independent primary and external temperature of
 
 ### v0.4.0 validation status
 
-Remote validation on Home Assistant (2026-12-01): receiver startup, German diagnostic names, recovery settings validation and reload, and primary temperature offset (+2 °C) verified. External channel and physical USB reconnect remain pending. External offset is shown for configured dual-channel sensors; enabling dual-channel mode may require reopening the settings. Modern gateway device links use the registry ID with a legacy fallback; runtime validation of this change is pending.
+Remote validation on Home Assistant (2026-12-01): receiver startup, German diagnostic names, recovery settings validation and reload, and primary temperature offset (+2 °C) verified. External channel and physical USB reconnect remain pending. External offset is shown for configured dual-channel sensors; enabling dual-channel mode may require reopening the settings. Modern gateway device links use the registry ID with a legacy fallback; gateway association has been verified on live Home Assistant.
