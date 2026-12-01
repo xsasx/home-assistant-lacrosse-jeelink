@@ -245,6 +245,16 @@ RECEIVER_DIAGNOSTICS = (
 )
 
 
+RECEIVER_ICONS = {
+    "status": "mdi:usb",
+    "connection_attempts": "mdi:connection",
+    "successful_connections": "mdi:check-circle-outline",
+    "last_error": "mdi:alert-circle-outline",
+    "valid_packets": "mdi:check-network-outline",
+    "invalid_packets": "mdi:alert-network-outline",
+}
+
+
 class LaCrosseReceiverDiagnostic(SensorEntity):
     """Expose receiver diagnostics without touching radio sensor entities."""
 
@@ -256,7 +266,8 @@ class LaCrosseReceiverDiagnostic(SensorEntity):
         self._adapter = entry.runtime_data.lacrosse
         self._key = key
         self._attr_unique_id = f"{entry.entry_id}_receiver_{key}"
-        self._attr_name = name
+        self._attr_translation_key = f"receiver_{key}"
+        self._attr_icon = RECEIVER_ICONS.get(key)
         self._attr_device_class = device_class
         self._attr_device_info = {
             "identifiers": {(DOMAIN, entry.entry_id)},
