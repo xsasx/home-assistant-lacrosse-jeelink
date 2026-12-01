@@ -182,6 +182,30 @@
       },
       "humidity": {
         "name": "Humidity"
+      },
+      "receiver_status": {
+        "name": "Receiver status"
+      },
+      "receiver_last_packet_at": {
+        "name": "Last received telegram"
+      },
+      "receiver_last_connected_at": {
+        "name": "Last serial connection"
+      },
+      "receiver_connection_attempts": {
+        "name": "Connection attempts"
+      },
+      "receiver_successful_connections": {
+        "name": "Successful connections"
+      },
+      "receiver_last_error": {
+        "name": "Last connection error"
+      },
+      "receiver_valid_packets": {
+        "name": "Valid telegrams"
+      },
+      "receiver_invalid_packets": {
+        "name": "Invalid telegrams"
       }
     },
     "binary_sensor": {
