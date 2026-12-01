@@ -7,9 +7,24 @@ The project is intended as a UI-configurable replacement for the legacy YAML-onl
 
 Each physical radio sensor is represented as one Home Assistant device with its related entities grouped underneath it.
 
-> **Current version: v0.3.0 (stable release preparation).** The integration now includes TX25TP-IT dual-temperature support, humidity reliability improvements, sensor ignore/restore management, and discovery freshness controls.
+> **Release channels:** The v0.3.x release line includes the USB Connectivity fix in [v0.3.1-beta.2](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases/tag/v0.3.1-beta.2). **v0.4.0-beta.1 is under development** on the [`feature/pylacrosse-ng`](https://github.com/xsasx/home-assistant-lacrosse-jeelink/tree/feature/pylacrosse-ng) branch and is not the recommended stable release.
 >
-> Install the latest published stable version from [GitHub Releases](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases). The v0.3.0 release will be available there once published.
+> Install a published version from [GitHub Releases](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases). Development branch features require separate validation.
+
+## 🩺 Receiver diagnostics (v0.4.0 development branch)
+
+The experimental `feature/pylacrosse-ng` branch adds eight diagnostic sensor entities to the **LaCrosse Jeelink** USB gateway device:
+
+- Receiver status (`connected`, `reconnecting`, `stopped`, or `connecting` during startup)
+- Time of the last valid radio telegram
+- Time of the last successful serial connection
+- Connection attempts and successful connections
+- Last serial connection error
+- Valid and invalid telegram counts
+
+The diagnostics use the existing PyLaCrosse NG receiver; they do not open a second serial connection. Statistics reset when the receiver is restarted. The new entities were committed to the development branch and still require end-to-end Home Assistant testing.
+
+The same library implements serial reconnect with retry backoff. USB unplug/replug behavior on physical hardware is **not yet confirmed** for these changes. Do not treat the experimental branch as a production release.
 
 ## 🗺️ Development roadmap
 
@@ -298,7 +313,7 @@ For raw serial telegram analysis, use the optional diagnostic feature described 
 
 ## Development status
 
-Version **v0.3.0** is the next stable release, with community-tested sensor compatibility and automated regression tests. Its GitHub release is being prepared.
+The **v0.3.x** line is maintained separately from the experimental **v0.4.0 / PyLaCrosse NG** work. [v0.3.1-beta.2](https://github.com/xsasx/home-assistant-lacrosse-jeelink/releases/tag/v0.3.1-beta.2) contains the USB Connectivity attribution fix (#20). The v0.4.0 development branch adds receiver-health diagnostics and uses PyLaCrosse NG; full HA and USB hardware validation remains outstanding.
 
 Keep a recent Home Assistant backup before updating, especially when sensors are used for important monitoring or automations.
 
