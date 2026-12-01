@@ -15,3 +15,10 @@ DEFAULT_EXPIRE_AFTER = 300
 DEFAULT_DEVICE = "/dev/ttyUSB0"
 
 PLATFORMS = ["sensor", "binary_sensor", "switch"]
+
+CONF_AUTO_RECONNECT = "auto_reconnect"
+CONF_RETRY_INITIAL = "retry_initial"
+CONF_RETRY_MAX = "retry_max"
+DEFAULT_AUTO_RECONNECT = True
+DEFAULT_RETRY_INITIAL = 1
+DEFAULT_RETRY_MAX = 60
