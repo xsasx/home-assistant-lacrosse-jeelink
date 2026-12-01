@@ -22,7 +22,7 @@ The experimental `feature/pylacrosse-ng` branch adds eight diagnostic sensor ent
 - Last serial connection error
 - Valid and invalid telegram counts
 
-The diagnostics use the existing PyLaCrosse NG receiver; they do not open a second serial connection. Statistics reset when the receiver is restarted. The new entities were committed to the development branch and still require end-to-end Home Assistant testing.
+The diagnostics use the existing PyLaCrosse NG receiver; they do not open a second serial connection. Statistics reset when the receiver is restarted. The initial eight diagnostic entities were verified on a live Home Assistant installation: the receiver connected successfully and valid telegram counts increased. English and German entity names and translated enum states have since been added; these localization changes still require runtime validation.
 
 The same library implements serial reconnect with retry backoff. USB unplug/replug behavior on physical hardware is **not yet confirmed** for these changes. Do not treat the experimental branch as a production release.
 
