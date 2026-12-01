@@ -26,6 +26,10 @@ The diagnostics use the existing PyLaCrosse NG receiver; they do not open a seco
 
 The same library implements serial reconnect with retry backoff. USB unplug/replug behavior on physical hardware is **not yet confirmed** for these changes. Do not treat the experimental branch as a production release.
 
+## Serial recovery settings (v0.4.0 development branch)
+
+Open **Configure → Recovery settings** to configure automatic serial reconnection and retry delays. Defaults are enabled, 1 second initial delay and 60 seconds maximum delay. PyLaCrosse NG doubles the delay after failed retries up to the configured maximum. The initial delay must not exceed the maximum. Disabling automatic reconnect stops the receiver after a serial failure; reload the integration to restart it. Initial setup failures still use Home Assistant's setup retry mechanism. Saving settings reloads the integration. Runtime validation is pending.
+
 ## 🗺️ Development roadmap
 
 See the [public development roadmap](ROADMAP.md) for planned features, upcoming versions, and ways to contribute. Follow progress through [GitHub milestones](https://github.com/xsasx/home-assistant-lacrosse-jeelink/milestones).
