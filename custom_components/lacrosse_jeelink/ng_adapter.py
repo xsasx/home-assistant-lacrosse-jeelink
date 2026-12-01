@@ -68,6 +68,9 @@ class LaCrosseNgAdapter:
         baud: int,
         *,
         raw_diagnostics: bool = False,
+        auto_reconnect: bool = True,
+        retry_initial: float = 1.0,
+        retry_max: float = 60.0,
     ) -> None:
         self.raw_diagnostics = raw_diagnostics
         self.sensors: dict[int, LegacySensorView] = {}
@@ -79,6 +82,9 @@ class LaCrosseNgAdapter:
             SerialConnection(device, baudrate=baud),
             callback=self._on_reading,
             sensor_registry=self.sensor_registry,
+            auto_reconnect=auto_reconnect,
+            retry_initial=retry_initial,
+            retry_max=retry_max,
         )
 
     def register_all(self, callback: SensorCallback, user_data: Any = None) -> None:
