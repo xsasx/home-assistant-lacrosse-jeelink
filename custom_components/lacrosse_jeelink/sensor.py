@@ -234,7 +234,7 @@ class LaCrosseHumidity(LaCrosseEntity, SensorEntity):
 
 # Receiver counters are scoped to the current receiver lifetime, not persisted.
 RECEIVER_DIAGNOSTICS = (
-    ("status", "Receiver status", None),
+    ("status", "Receiver status", SensorDeviceClass.ENUM),
     ("last_packet_at", "Last received telegram", SensorDeviceClass.TIMESTAMP),
     ("last_connected_at", "Last serial connection", SensorDeviceClass.TIMESTAMP),
     ("connection_attempts", "Connection attempts", None),
@@ -269,6 +269,8 @@ class LaCrosseReceiverDiagnostic(SensorEntity):
         self._attr_translation_key = f"receiver_{key}"
         self._attr_icon = RECEIVER_ICONS.get(key)
         self._attr_device_class = device_class
+        if key == "status":
+            self._attr_options = ["connected", "connecting", "reconnecting", "stopped"]
         self._attr_device_info = {
             "identifiers": {(DOMAIN, entry.entry_id)},
         }
