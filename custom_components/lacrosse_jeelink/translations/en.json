@@ -184,7 +184,13 @@
         "name": "Humidity"
       },
       "receiver_status": {
-        "name": "Receiver status"
+        "name": "Receiver status",
+        "state": {
+          "connected": "Connected",
+          "connecting": "Connecting",
+          "reconnecting": "Reconnecting",
+          "stopped": "Stopped"
+        }
       },
       "receiver_last_packet_at": {
         "name": "Last received telegram"
