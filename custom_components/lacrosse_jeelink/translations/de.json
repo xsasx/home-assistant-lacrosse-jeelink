@@ -182,6 +182,30 @@
       },
       "humidity": {
         "name": "Luftfeuchtigkeit"
+      },
+      "receiver_status": {
+        "name": "Empfängerstatus"
+      },
+      "receiver_last_packet_at": {
+        "name": "Letztes empfangenes Telegramm"
+      },
+      "receiver_last_connected_at": {
+        "name": "Letzte serielle Verbindung"
+      },
+      "receiver_connection_attempts": {
+        "name": "Verbindungsversuche"
+      },
+      "receiver_successful_connections": {
+        "name": "Erfolgreiche Verbindungen"
+      },
+      "receiver_last_error": {
+        "name": "Letzter Verbindungsfehler"
+      },
+      "receiver_valid_packets": {
+        "name": "Gültige Telegramme"
+      },
+      "receiver_invalid_packets": {
+        "name": "Ungültige Telegramme"
       }
     },
     "binary_sensor": {
