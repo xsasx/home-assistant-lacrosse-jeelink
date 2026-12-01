@@ -1,6 +1,7 @@
 {
   "domain": "lacrosse_jeelink",
   "name": "LaCrosse Jeelink",
+  "after_dependencies": ["usb"],
   "codeowners": [
     "@xsasx"
   ],
