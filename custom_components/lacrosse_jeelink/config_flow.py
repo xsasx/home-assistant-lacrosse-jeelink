@@ -20,6 +20,12 @@ from homeassistant.helpers.selector import (
 from homeassistant.util import slugify
 
 from .const import (
+    CONF_AUTO_RECONNECT,
+    CONF_RETRY_INITIAL,
+    CONF_RETRY_MAX,
+    DEFAULT_AUTO_RECONNECT,
+    DEFAULT_RETRY_INITIAL,
+    DEFAULT_RETRY_MAX,
     CONF_BAUD,
     CONF_EXPIRE_AFTER,
     CONF_HAS_HUMIDITY,
@@ -197,7 +203,36 @@ class LaCrosseJeelinkOptionsFlow(OptionsFlowWithReload):
                 "replace_battery",
                 "remove_sensor",
                 "raw_telegram_diagnostics",
+                "recovery_settings",
             ],
+        )
+
+    async def async_step_recovery_settings(
+        self, user_input: dict[str, Any] | None = None,
+    ) -> ConfigFlowResult:
+        """Configure the receiver's serial recovery policy."""
+        options = self.config_entry.options
+        errors = {}
+        if user_input is not None:
+            if user_input[CONF_RETRY_MAX] < user_input[CONF_RETRY_INITIAL]:
+                errors[CONF_RETRY_MAX] = "retry_max_too_small"
+            else:
+                return self.async_create_entry(data={**options, **user_input})
+
+        values = user_input if user_input is not None else options
+        return self.async_show_form(
+            step_id="recovery_settings",
+            data_schema=vol.Schema({
+                vol.Required(CONF_AUTO_RECONNECT, default=values.get(
+                    CONF_AUTO_RECONNECT, DEFAULT_AUTO_RECONNECT)): bool,
+                vol.Required(CONF_RETRY_INITIAL, default=values.get(
+                    CONF_RETRY_INITIAL, DEFAULT_RETRY_INITIAL)):
+                    vol.All(vol.Coerce(int), vol.Range(min=1, max=300)),
+                vol.Required(CONF_RETRY_MAX, default=values.get(
+                    CONF_RETRY_MAX, DEFAULT_RETRY_MAX)):
+                    vol.All(vol.Coerce(int), vol.Range(min=1, max=3600)),
+            }),
+            errors=errors,
         )
 
     async def async_step_ignore_sensor(
