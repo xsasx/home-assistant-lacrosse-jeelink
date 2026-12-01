@@ -1,5 +1,7 @@
 ## v0.4.0 (unreleased)
 
+- Added configurable serial recovery policy with automatic reconnect and initial/maximum retry delays (#15); runtime validation pending.
+
 - Added eight receiver diagnostic entities to the JeeLink gateway (#14).
 - Added English and German diagnostic names, status translations and icons while preserving unique IDs.
 - Initial diagnostic entities verified on a live Home Assistant installation; localization and physical USB reconnect testing remain pending.
