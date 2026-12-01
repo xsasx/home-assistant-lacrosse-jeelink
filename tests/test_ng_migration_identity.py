@@ -42,7 +42,8 @@ class TestNgMigrationIdentity(unittest.TestCase):
     def test_device_identifier_retains_entry_and_sensor_key(self) -> None:
         source = (COMPONENT / "entity.py").read_text()
         self.assertIn('f"{entry_id}:{sensor_key}"', source)
-        self.assertIn("via_device=(DOMAIN, entry_id)", source)
+        self.assertIn('"via_device_id": hub.id', source)
+        self.assertIn('"via_device": (DOMAIN, entry_id)', source)
 
     def test_existing_temperature_humidity_and_external_suffixes(self) -> None:
         tree = ast.parse((COMPONENT / "sensor.py").read_text())
