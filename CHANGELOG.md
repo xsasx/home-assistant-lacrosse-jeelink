@@ -1,21 +1,23 @@
-## v0.4.0 (unreleased)
-
-- Remove legacy PyLaCrosse receiver modules and dependency; run parser CI against pinned PyLaCrosse NG without the legacy package.
-- Existing gateway associations and single-channel offset dialog verified on live HA; hardware reconnect and external channel remain pending.
-
-- Remote validation on Home Assistant (2026-12-01): receiver startup, German diagnostic names, recovery settings validation and reload, and primary temperature offset (+2 °C) verified. External channel and physical USB reconnect remain pending. External offset is shown for configured dual-channel sensors; enabling dual-channel mode may require reopening the settings. Modern gateway device links use the registry ID with a legacy fallback; runtime validation of this change is pending.
-
-- Added independent per-sensor and per-channel temperature calibration (#16), defaulting to zero; runtime validation pending.
-
-- Added configurable serial recovery policy with automatic reconnect and initial/maximum retry delays (#15); runtime validation pending.
-
-- Added eight receiver diagnostic entities to the JeeLink gateway (#14).
-- Added English and German diagnostic names, status translations and icons while preserving unique IDs.
-- Initial diagnostic entities verified on a live Home Assistant installation; localization and physical USB reconnect testing remain pending.
-
 # Changelog
 
-All notable changes to LaCrosse Jeelink are documented in this file.
+## v0.4.0-beta.2
+
+### Added
+- Eight gateway diagnostic entities, including connection state, timestamps, counters and last error (#14).
+- Configurable automatic serial recovery and exponential retry delays (#15).
+- Independent primary and external temperature offsets (#16).
+
+### Changed
+- PyLaCrosse NG 0.1.0b1 is the sole receiver dependency; removed legacy receiver modules.
+- CI tests the pinned NG dependency without legacy PyLaCrosse.
+- Modern gateway registry links with legacy compatibility fallback.
+- USB integration ordering fix (#20).
+
+### Validation
+- All three CI workflows passed on the preceding implementation commit.
+- Clean component replacement and restart verified on live Home Assistant on 2026-12-01.
+- Existing temperature entity IDs, gateway links, German diagnostics, recovery settings validation and primary offset verified.
+- Physical USB disconnect/reconnect and external temperature channel validation remain pending.
 
 ## v0.2.0
 
