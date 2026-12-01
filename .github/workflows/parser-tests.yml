@@ -32,36 +32,13 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Install test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install "pylacrosse>=0.4"
-          if [ "${{ github.ref_name }}" = "feature/pylacrosse-ng" ]; then
-            python -m pip install "git+https://github.com/xsasx/pylacrosse-ng.git"
-          fi
-
-      - name: Inspect installed pylacrosse
-        run: |
-          python - <<'PY'
-          import inspect
-          from importlib.metadata import version
-
-          import pylacrosse
-
-          print("===== PYLACROSSE VERSION =====")
-          print(version("pylacrosse"))
-
-          print("\n===== PYLACROSSE MODULE =====")
-          print(inspect.getfile(pylacrosse.LaCrosse))
-
-          print("\n===== LACROSSE _refresh =====")
-          print(inspect.getsource(pylacrosse.LaCrosse._refresh))
-
-          print("\n===== LACROSSE SENSOR CLASS =====")
-          print(inspect.getsource(pylacrosse.LaCrosseSensor))
-          PY
+          python -m pip install "pylacrosse-ng==0.1.0b1"
+          python -c "import importlib.util; assert importlib.util.find_spec('pylacrosse') is None"
 
       - name: Run JeeLink parser tests
         run: |
