@@ -184,7 +184,13 @@
         "name": "Luftfeuchtigkeit"
       },
       "receiver_status": {
-        "name": "Empfängerstatus"
+        "name": "Empfängerstatus",
+        "state": {
+          "connected": "Verbunden",
+          "connecting": "Verbindungsaufbau",
+          "reconnecting": "Wiederverbindung",
+          "stopped": "Gestoppt"
+        }
       },
       "receiver_last_packet_at": {
         "name": "Letztes empfangenes Telegramm"
