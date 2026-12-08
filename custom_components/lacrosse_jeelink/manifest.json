@@ -16,7 +16,7 @@
     "pylacrosse_ng"
   ],
   "requirements": [
-    "pylacrosse-ng==0.1.0b1"
+    "pylacrosse-ng==0.1.0b2"
   ],
-  "version": "0.4.0-beta.2"
+  "version": "0.4.0-beta.3"
 }

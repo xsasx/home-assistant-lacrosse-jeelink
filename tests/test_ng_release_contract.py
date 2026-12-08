@@ -39,7 +39,9 @@ def test_no_legacy_runtime_dependency():
     import importlib.util
     component = Path(__file__).resolve().parents[1] / "custom_components" / "lacrosse_jeelink"
     manifest = json.loads((component / "manifest.json").read_text())
-    assert manifest["requirements"] == ["pylacrosse-ng==0.1.0b1"]
+    assert manifest["requirements"] == ["pylacrosse-ng==0.1.0b2"]
+    from importlib.metadata import version
+    assert version("pylacrosse-ng") == manifest["requirements"][0].split("==")[1]
     assert importlib.util.find_spec("pylacrosse") is None
     for path in component.rglob("*.py"):
         for node in ast.walk(ast.parse(path.read_text())):
