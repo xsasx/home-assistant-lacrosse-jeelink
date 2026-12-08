@@ -12,6 +12,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
-      - run: python -m pip install pytest 'pylacrosse-ng==0.1.0b1'
+      - run: python -m pip install pytest 'pylacrosse-ng==0.1.0b2'
       - run: python -m compileall -q custom_components
       - run: python -m pytest -q tests/test_ng_release_contract.py
